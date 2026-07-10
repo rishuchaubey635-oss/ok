@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traction Lab — Websites, SEO &amp; Paid Ads That Convert</title>
+<meta name="description" content="Traction Lab builds websites and runs SEO, Google Ads and Meta Ads campaigns that turn clicks into customers. Free audit on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --ink:#0D1321;
+    --paper:#F6F5F1;
+    --paper-alt:#EFEDE5;
+    --coral:#FF5A36;
+    --coral-dark:#E4441F;
+    --green:#16A34A;
+    --slate:#5B6472;
+    --line:#E4E1D8;
+    --line-dark:#232B40;
+    --radius:14px;
+    --wrap:1160px;
+    --shadow: 0 12px 30px -14px rgba(13,19,33,0.25);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    line-height:1.12;
+    margin:0 0 .5em;
+    letter-spacing:-0.01em;
+  }
+
+  p{margin:0 0 1em;color:var(--slate);}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{margin:0;padding:0;list-style:none;}
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  .wrap{
+    max-width:var(--wrap);
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  section{padding:96px 0;}
+  @media (max-width:720px){ section{padding:64px 0;} }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--coral);
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--coral);
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    border:1.5px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:focus-visible{outline:3px solid var(--ink); outline-offset:3px;}
+  .btn-primary{background:var(--coral); color:#fff; box-shadow:var(--shadow);}
+  .btn-primary:hover{background:var(--coral-dark); transform:translateY(-2px);}
+  .btn-ghost{background:transparent; border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+  .btn-light{background:var(--paper); color:var(--ink);}
+  .btn-light:hover{transform:translateY(-2px);}
+
+  /* ============ HEADER / NAV ============ */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(246,245,241,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:78px;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+  .logo-mark{
+    width:30px;height:30px;border-radius:8px;
+    background:linear-gradient(135deg,var(--coral),#FF8A5C);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;
+    flex-shrink:0;
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:34px;
+    font-weight:500;
+    font-size:15px;
+  }
+  .nav-links a:not(.btn){position:relative; padding:4px 0;}
+  .nav-links a:not(.btn)::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0%; height:2px; background:var(--coral);
+    transition:width .2s ease;
+  }
+  .nav-links a:not(.btn):hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+
+  .hamburger{
+    display:none;
+    width:40px; height:40px;
+    border-radius:8px;
+    border:1.5px solid var(--ink);
+    cursor:pointer;
+    position:relative;
+    flex-shrink:0;
+  }
+  .hamburger span, .hamburger span::before, .hamburger span::after{
+    content:"";
+    position:absolute; left:9px; right:9px;
+    height:2px; background:var(--ink);
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .hamburger span{top:19px;}
+  .hamburger span::before{content:""; top:-7px;}
+  .hamburger span::after{content:""; top:7px;}
+  .hamburger span::before, .hamburger span::after{left:0; right:0;}
+
+  #navToggle{display:none;}
+
+  @media (max-width:880px){
+    .nav-links{
+      position:fixed; inset:78px 0 auto 0;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      padding:8px 24px 20px;
+      transform:translateY(-8px);
+      opacity:0;
+      pointer-events:none;
+      transition:transform .22s ease, opacity .22s ease;
+    }
+    .nav-links a:not(.btn){width:100%; padding:14px 0; border-bottom:1px solid var(--line);}
+    .nav-links .nav-cta{flex-direction:column; align-items:stretch; width:100%; margin-top:12px; gap:10px;}
+    .hamburger{display:block;}
+    #navToggle:checked ~ .nav-row .nav-links{
+      transform:translateY(0);
+      opacity:1;
+      pointer-events:auto;
+    }
+    #navToggle:checked ~ .nav-row .hamburger span{transform:scaleX(0);}
+    #navToggle:checked ~ .nav-row .hamburger span::before{transform:translateY(7px) rotate(45deg);}
+    #navToggle:checked ~ .nav-row .hamburger span::after{transform:translateY(-7px) rotate(-45deg);}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    padding-top:76px;
+    padding-bottom:0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:48px;
+    align-items:center;
+    padding-bottom:60px;
+  }
+  .hero h1{
+    font-size:clamp(34px,5vw,58px);
+    font-weight:700;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--coral);
+  }
+  .hero-sub{font-size:17.5px; max-width:46ch;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;}
+
+  .hero-panel{
+    background:var(--ink);
+    border-radius:20px;
+    padding:28px;
+    color:#fff;
+    position:relative;
+    box-shadow:var(--shadow);
+  }
+  .hero-panel .cap{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+    color:#8B93A7; margin-bottom:18px;
+  }
+  .kpi-row{display:flex; justify-content:space-between; margin-bottom:22px;}
+  .kpi-row .num{font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#fff;}
+  .kpi-row .lbl{font-size:12.5px; color:#8B93A7; margin-top:2px;}
+  .chart-line{
+    width:100%; height:90px;
+    display:block;
+  }
+  .chart-line path{
+    fill:none; stroke:var(--coral); stroke-width:2.5;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .chart-line .fill{stroke:none; fill:url(#chartGrad);}
+
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr; padding-bottom:40px;}
+  }
+
+  /* ticker */
+  .ticker-wrap{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--paper-alt);
+    overflow:hidden;
+    padding:16px 0;
+  }
+  .ticker-track{
+    display:flex;
+    width:max-content;
+    gap:52px;
+    animation:scroll-left 26s linear infinite;
+  }
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .ticker-item{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    display:flex; align-items:center; gap:9px;
+    white-space:nowrap;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .ticker-item .up{color:var(--green); font-weight:600;}
+  .ticker-item .dot{width:5px; height:5px; border-radius:50%; background:var(--line-dark); opacity:.25;}
+
+  /* ============ SECTION HEADS ============ */
+  .sec-head{max-width:640px; margin-bottom:52px;}
+  .sec-head h2{font-size:clamp(28px,3.4vw,40px);}
+
+  /* ============ SERVICES ============ */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  @media (max-width:980px){ .services-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .services-grid{grid-template-columns:1fr;} }
+
+  .svc-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    display:flex;
+    flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .svc-card:hover{transform:translateY(-5px); box-shadow:var(--shadow); border-color:transparent;}
+  .svc-icon{
+    width:46px;height:46px;
+    border-radius:11px;
+    background:var(--paper-alt);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .svc-icon svg{width:22px; height:22px; stroke:var(--coral);}
+  .svc-card h3{font-size:19px;}
+  .svc-card p{font-size:14.5px; margin-bottom:14px;}
+  .svc-card ul{margin-top:auto; display:flex; flex-direction:column; gap:7px;}
+  .svc-card li{font-size:13.5px; color:var(--ink); display:flex; gap:8px; align-items:flex-start;}
+  .svc-card li::before{content:"✓"; color:var(--green); font-weight:700; flex-shrink:0;}
+
+  /* ============ PROCESS ============ */
+  .process-alt{background:var(--ink); color:#fff;}
+  .process-alt .sec-head p{color:#9AA2B5;}
+  .process-list{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+    counter-reset:step;
+  }
+  @media (max-width:980px){ .process-list{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .process-list{grid-template-columns:1fr;} }
+  .proc-item{
+    border-top:2px solid #2A3350;
+    padding-top:18px;
+  }
+  .proc-num{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--coral);
+    font-size:13px;
+    margin-bottom:12px;
+    display:block;
+  }
+  .proc-item h4{font-size:16.5px; color:#fff;}
+  .proc-item p{font-size:13.5px; color:#9AA2B5; margin-bottom:0;}
+
+  /* ============ PRICING ============ */
+  .pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  @media (max-width:900px){ .pricing-grid{grid-template-columns:1fr;} }
+  .price-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    display:flex;
+    flex-direction:column;
+  }
+  .price-card.featured{
+    border:2px solid var(--ink);
+    position:relative;
+    box-shadow:var(--shadow);
+  }
+  .price-tag{
+    position:absolute; top:-13px; right:24px;
+    background:var(--coral); color:#fff;
+    font-size:11.5px; font-weight:600;
+    padding:4px 12px; border-radius:999px;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:.04em;
+  }
+  .price-card h3{font-size:19px; margin-bottom:4px;}
+  .price-card .price-sub{font-size:13.5px; color:var(--slate); margin-bottom:18px;}
+  .price-amt{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:34px; font-weight:700; margin-bottom:4px;
+  }
+  .price-amt span{font-size:14px; font-weight:500; color:var(--slate);}
+  .price-card ul{margin:20px 0 26px; display:flex; flex-direction:column; gap:10px;}
+  .price-card li{font-size:14px; display:flex; gap:8px;}
+  .price-card li::before{content:"✓"; color:var(--green); font-weight:700;}
+  .price-card .btn{margin-top:auto;}
+
+  /* ============ TESTIMONIALS ============ */
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  @media (max-width:900px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi-card{
+    background:var(--paper-alt);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+  .testi-card p{color:var(--ink); font-size:15px; margin-bottom:18px;}
+  .testi-who{display:flex; align-items:center; gap:12px;}
+  .testi-avatar{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--ink); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px;
+    flex-shrink:0;
+  }
+  .testi-name{font-weight:600; font-size:14px;}
+  .testi-role{font-size:12.5px; color:var(--slate);}
+
+  /* ============ CTA BAND ============ */
+  .cta-band{
+    background:var(--coral);
+    border-radius:24px;
+    padding:56px 44px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+    color:#fff;
+  }
+  .cta-band h2{color:#fff; margin-bottom:8px; font-size:clamp(24px,3vw,32px);}
+  .cta-band p{color:rgba(255,255,255,0.85); margin:0;}
+  .cta-band .btn-light:hover{color:var(--coral);}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--ink); color:#B7BECF; padding:64px 0 28px;}
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:36px;
+    padding-bottom:44px;
+    border-bottom:1px solid #232B40;
+  }
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:480px){ .foot-grid{grid-template-columns:1fr;} }
+  footer h4{color:#fff; font-size:14px; letter-spacing:.03em; margin-bottom:16px; font-family:'Inter',sans-serif; font-weight:600;}
+  footer ul{display:flex; flex-direction:column; gap:10px;}
+  footer a{font-size:14px; color:#B7BECF; transition:color .15s ease;}
+  footer a:hover{color:#fff;}
+  .foot-logo{color:#fff; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; margin-bottom:12px; display:flex; align-items:center; gap:9px;}
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:24px; font-size:13px; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ============ FLOATING WHATSAPP TOGGLE WIDGET ============ */
+  .fab-widget{
+    position:fixed;
+    right:20px; bottom:20px;
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:12px;
+    font-family:'Inter',sans-serif;
+  }
+  #fabToggle{
+    position:absolute;
+    opacity:0; width:0; height:0;
+  }
+  .fab-toggle-switch{
+    display:flex; align-items:center; gap:8px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:5px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    user-select:none;
+    position:relative;
+  }
+  .fab-toggle-option{
+    font-size:12px; font-weight:600;
+    padding:7px 12px;
+    border-radius:999px;
+    z-index:1;
+    color:var(--slate);
+    transition:color .25s ease;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:.02em;
+  }
+  .fab-toggle-knob{
+    position:absolute;
+    top:5px; left:5px;
+    width:calc(50% - 5px);
+    height:calc(100% - 10px);
+    background:var(--ink);
+    border-radius:999px;
+    transition:transform .25s ease;
+    z-index:0;
+  }
+  #fabToggle:checked + .fab-toggle-switch .fab-toggle-knob{
+    transform:translateX(100%);
+  }
+  #fabToggle:checked + .fab-toggle-switch .msg-label{color:#fff;}
+  #fabToggle:not(:checked) + .fab-toggle-switch .call-label{color:#fff;}
+
+  .fab-action{
+    display:flex; align-items:center; gap:10px;
+    padding:15px 22px;
+    border-radius:999px;
+    font-weight:600; font-size:14.5px;
+    color:#fff;
+    box-shadow:var(--shadow);
+    transition:transform .18s ease, filter .18s ease;
+  }
+  .fab-action:hover{transform:translateY(-2px); filter:brightness(1.06);}
+  .fab-action svg{width:19px; height:19px; flex-shrink:0;}
+  .fab-call{background:var(--ink);}
+  .fab-msg{background:#25D366;}
+
+  /* default state: show call, hide message */
+  .fab-msg{display:none;}
+  #fabToggle:checked ~ .fab-msg{display:flex;}
+  #fabToggle:checked ~ .fab-call{display:none;}
+
+  @media (max-width:480px){
+    .fab-action span{display:none;}
+    .fab-action{padding:15px; border-radius:50%;}
+    .fab-action svg{width:21px; height:21px;}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <input type="checkbox" id="navToggle">
+  <div class="wrap nav-row">
+    <a href="#top" class="logo"><span class="logo-mark">TL</span> Traction Lab</a>
+    <label for="navToggle" class="hamburger" aria-label="Toggle menu"><span></span></label>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Results</a>
+      <div class="nav-cta">
+        <a href="tel:+917052030032" class="btn btn-ghost">Call us</a>
+        <a href="https://wa.me/917052030032?text=Hi%2C%20I%27d%20like%20a%20free%20marketing%20audit" class="btn btn-primary">Free audit on WhatsApp</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Websites · SEO · Google Ads · Meta Ads</span>
+      <h1>Turn clicks into <em>customers</em>, not just traffic.</h1>
+      <p class="hero-sub">Traction Lab builds fast websites and runs SEO, Google Ads and Meta Ads campaigns for businesses that want leads and sales — measured in rupees, not vanity metrics.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/917052030032?text=Hi%2C%20I%27d%20like%20a%20free%20marketing%20audit" class="btn btn-primary">Message us on WhatsApp</a>
+        <a href="tel:+917052030032" class="btn btn-ghost">Call +91 70520 30032</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="cap">Live campaign snapshot</div>
+      <div class="kpi-row">
+        <div><div class="num">5.8x</div><div class="lbl">Avg. ROAS</div></div>
+        <div><div class="num">3.2x</div><div class="lbl">CTR lift</div></div>
+        <div><div class="num">₹412</div><div class="lbl">Cost / lead</div></div>
+      </div>
+      <svg class="chart-line" viewBox="0 0 300 90" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF5A36" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#FF5A36" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="fill" d="M0,70 L25,64 L50,68 L75,52 L100,55 L125,40 L150,44 L175,28 L200,32 L225,18 L250,22 L275,8 L300,12 L300,90 L0,90 Z"/>
+        <path d="M0,70 L25,64 L50,68 L75,52 L100,55 L125,40 L150,44 L175,28 L200,32 L225,18 L250,22 L275,8 L300,12"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="up">↑ 214%</span> leads generated <span class="dot"></span></span>
+    <span class="ticker-item"><span class="up">#1</span> Google rankings won <span class="dot"></span></span>
+    <span class="ticker-item"><span class="up">5.8x</span> average ROAS <span class="dot"></span></span>
+    <span class="ticker-item"><span class="up">3.2x</span> click-through rate <span class="dot"></span></span>
+    <span class="ticker-item"><span class="up">120+</span> campaigns launched <span class="dot"></span></span>
+    <span class="ticker-item"><span class="up">↑ 214%</span> leads generated <span class="dot"></span></span>
+    <span class="ticker-item"><span class="up">#1</span> Google rankings won <span class="dot"></span></span>
+    <span class="ticker-item"><span class="up">5.8x</span> average ROAS <span class="dot"></span></span>
+    <span class="ticker-item"><span class="up">3.2x</span> click-through rate <span class="dot"></span></span>
+    <span class="ticker-item"><span class="up">120+</span> campaigns launched <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Four services. One growth engine.</h2>
+      <p>Each service works on its own — together they compound.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="7" y1="6.5" x2="7" y2="6.5"/></svg></div>
+        <h3>Website Design</h3>
+        <p>Fast, mobile-first websites built to load quickly and convert visitors into enquiries.</p>
+        <ul>
+          <li>Custom design, no templates</li>
+          <li>Built for speed &amp; mobile</li>
+          <li>Conversion-focused pages</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h3>SEO</h3>
+        <p>Rank higher on Google for the searches your customers are already making.</p>
+        <ul>
+          <li>Keyword &amp; competitor research</li>
+          <li>On-page &amp; technical fixes</li>
+          <li>Monthly ranking reports</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.9 4.9l2.8 2.8"/><path d="M16.3 16.3l2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.9 19.1l2.8-2.8"/><path d="M16.3 7.7l2.8-2.8"/></svg></div>
+        <h3>Google Ads</h3>
+        <p>Search and shopping campaigns built to bring in leads at a cost you control.</p>
+        <ul>
+          <li>Search &amp; Shopping campaigns</li>
+          <li>Landing pages that convert</li>
+          <li>Weekly budget optimisation</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div>
+        <h3>Meta Ads</h3>
+        <p>Facebook &amp; Instagram campaigns that reach the right audience at the right moment.</p>
+        <ul>
+          <li>Audience research &amp; targeting</li>
+          <li>Scroll-stopping creatives</li>
+          <li>Retargeting &amp; lookalikes</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="process-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="color:#FF8A5C">How we work</span>
+      <h2>Five steps, start to first result.</h2>
+      <p>The same process for every client — so nothing gets missed.</p>
+    </div>
+    <div class="process-list">
+      <div class="proc-item"><span class="proc-num">01</span><h4>Discover</h4><p>We learn your business, customers and current numbers.</p></div>
+      <div class="proc-item"><span class="proc-num">02</span><h4>Strategy</h4><p>A plan across web, SEO and ads built around your budget.</p></div>
+      <div class="proc-item"><span class="proc-num">03</span><h4>Build</h4><p>Website, tracking and campaigns get built and tested.</p></div>
+      <div class="proc-item"><span class="proc-num">04</span><h4>Launch</h4><p>Campaigns go live with daily monitoring in week one.</p></div>
+      <div class="proc-item"><span class="proc-num">05</span><h4>Optimise</h4><p>Weekly tweaks and a monthly report on what's working.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Plans that scale with you.</h2>
+      <p>Ad spend is billed separately, directly to your own ad accounts.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <h3>Starter</h3>
+        <p class="price-sub">For new businesses getting online</p>
+        <div class="price-amt">₹14,999 <span>/ month</span></div>
+        <ul>
+          <li>5-page website</li>
+          <li>Basic on-page SEO</li>
+          <li>1 ad platform (Google or Meta)</li>
+          <li>Monthly report</li>
+        </ul>
+        <a href="https://wa.me/917052030032?text=Hi%2C%20I%27m%20interested%20in%20the%20Starter%20plan" class="btn btn-ghost">Talk to us</a>
+      </div>
+
+      <div class="price-card featured">
+        <span class="price-tag">Most popular</span>
+        <h3>Growth</h3>
+        <p class="price-sub">For businesses ready to scale</p>
+        <div class="price-amt">₹29,999 <span>/ month</span></div>
+        <ul>
+          <li>Full website + landing pages</li>
+          <li>Full SEO (technical + content)</li>
+          <li>Google Ads + Meta Ads</li>
+          <li>Bi-weekly strategy calls</li>
+        </ul>
+        <a href="https://wa.me/917052030032?text=Hi%2C%20I%27m%20interested%20in%20the%20Growth%20plan" class="btn btn-primary">Talk to us</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Scale</h3>
+        <p class="price-sub">For multi-location &amp; high-spend brands</p>
+        <div class="price-amt">Custom</div>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Dedicated account manager</li>
+          <li>Advanced tracking &amp; CRM setup</li>
+          <li>Weekly reporting</li>
+        </ul>
+        <a href="https://wa.me/917052030032?text=Hi%2C%20I%27m%20interested%20in%20the%20Scale%20plan" class="btn btn-ghost">Talk to us</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" style="background:var(--paper-alt)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Results</span>
+      <h2>What clients say.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"Our enquiry form went from a handful a month to daily leads within eight weeks. The reporting made it easy to see exactly where the budget was going."</p>
+        <div class="testi-who"><div class="testi-avatar">RM</div><div><div class="testi-name">Rohit Malhotra</div><div class="testi-role">Owner, home interiors studio</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p>"We'd tried running ads ourselves with no luck. Traction Lab rebuilt our landing page first, then launched — cost per lead dropped by half in the first month."</p>
+        <div class="testi-who"><div class="testi-avatar">SK</div><div><div class="testi-name">Sana Kapoor</div><div class="testi-role">Founder, skincare brand</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p>"Clear communication, no jargon, and they actually pick up the phone. Our SEO rankings for our top three keywords hit page one in under four months."</p>
+        <div class="testi-who"><div class="testi-avatar">AV</div><div><div class="testi-name">Arjun Verma</div><div class="testi-role">Director, logistics company</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section>
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Get a free audit of your website &amp; ads.</h2>
+        <p>No obligation. Message us on WhatsApp and we'll reply the same day.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="https://wa.me/917052030032?text=Hi%2C%20I%27d%20like%20a%20free%20marketing%20audit" class="btn btn-light">Message on WhatsApp</a>
+        <a href="tel:+917052030032" class="btn" style="border:1.5px solid #fff; color:#fff;">Call +91 70520 30032</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="logo-mark">TL</span> Traction Lab</div>
+        <p style="color:#8B93A7; font-size:14px; max-width:32ch;">Websites, SEO, Google Ads and Meta Ads for businesses that want measurable growth.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Website Design</a></li>
+          <li><a href="#services">SEO</a></li>
+          <li><a href="#services">Google Ads</a></li>
+          <li><a href="#services">Meta Ads</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Results</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+917052030032">+91 70520 30032</a></li>
+          <li><a href="https://wa.me/917052030032">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Traction Lab. All rights reserved.</span>
+      <span>Made for businesses that want results, not reports.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING CALL / MESSAGE TOGGLE ============ -->
+<div class="fab-widget">
+  <input type="checkbox" id="fabToggle" aria-label="Toggle between call and WhatsApp message">
+  <label for="fabToggle" class="fab-toggle-switch">
+    <span class="fab-toggle-option call-label">CALL</span>
+    <span class="fab-toggle-option msg-label">MSG</span>
+    <span class="fab-toggle-knob"></span>
+  </label>
+
+  <a href="tel:+917052030032" class="fab-action fab-call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>Call Now</span>
+  </a>
+
+  <a href="https://wa.me/917052030032?text=Hi%2C%20I%27d%20like%20a%20free%20marketing%20audit" class="fab-action fab-msg">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.01 4a8.86 8.86 0 0 0-8.86 8.87c0 1.56.41 3.08 1.19 4.42L3 21l3.85-1.31a8.9 8.9 0 0 0 5.16 1.62A8.86 8.86 0 0 0 20.87 12.9 8.85 8.85 0 0 0 17.6 6.32zM12.01 20a7.5 7.5 0 0 1-4.13-1.24l-.3-.19-2.5.85.82-2.47-.2-.32A7.55 7.55 0 1 1 19.5 12.9 7.5 7.5 0 0 1 12.01 20zm4.1-5.63c-.22-.11-1.32-.65-1.53-.72s-.35-.11-.5.11-.58.72-.71.87-.26.16-.48.05a6.14 6.14 0 0 1-1.8-1.1 6.72 6.72 0 0 1-1.24-1.55c-.13-.22 0-.34.1-.45.1-.1.22-.26.33-.4a1.5 1.5 0 0 0 .22-.36.4.4 0 0 0 0-.38c-.06-.11-.5-1.21-.68-1.66-.18-.43-.36-.37-.5-.38h-.43a.82.82 0 0 0-.6.28 2.5 2.5 0 0 0-.78 1.86 4.34 4.34 0 0 0 .91 2.3 9.95 9.95 0 0 0 3.8 3.36c.53.23.94.36 1.26.47a3 3 0 0 0 1.4.09 2.3 2.3 0 0 0 1.5-1.06c.15-.28.15-.52.1-.57s-.2-.16-.4-.27z"/></svg>
+    <span>Message</span>
+  </a>
+</div>
+
+</body>
+</html>
